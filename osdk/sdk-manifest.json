@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-akashi-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiAkashi",
+  "ontologySha256": "843122a05768c11119d7f5313d0856eb03d6f88569c61d260e82d765f3eca8df",
+  "ontologyMetadataSha256": "a30f7a040bb1d70af1cb410da4d1fc62f3541fb117e5b43c9fad0bdcdc3ae8f5",
+  "sdkTreeSha256": "6671f4fb60e5b98c8bafad83e8811ec990acf37a935e73a870c4b1089a76be87",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "aa2e85fa47b0add8318a1af6e04ab319bc89fa06161290ed52673d32e9a6f0d4"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "7dd82db1dee97acf1f52d95a9d5dcbc69d386d4ec251f8add33e6640fe201184"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "32e11120f0b5ae318cbc6ebdb595da9b795a3bbfd59f1d569bfa1c5897b8f1e4"
+    },
+    {
+      "path": "sdk/ontology/actions/approveSourcePolicy.ts",
+      "sha256": "896692ac95944e3c4aa4428c321f75e94b569e023c9bfebe3a8a0620edd5f8bd"
+    },
+    {
+      "path": "sdk/ontology/actions/captureLandingEvidence.ts",
+      "sha256": "cadcf2bff1040e47245b6b126993da129bfe57809c9f2db26b976d703f94857b"
+    },
+    {
+      "path": "sdk/ontology/actions/ingestPlatformAdLibrary.ts",
+      "sha256": "1467bf677abfd94a1d221c7e73bafa454ab6c0326e92eb0c89d92ae37a507ada"
+    },
+    {
+      "path": "sdk/ontology/actions/registerAdvertiserIdentity.ts",
+      "sha256": "38bd65ee628b7364dfee73be2876780a85ac4452a3fd2c3f1b1e4cb34eda13d0"
+    },
+    {
+      "path": "sdk/ontology/actions/validateCreativeDisclosure.ts",
+      "sha256": "5ea7e735ad0cf856215ca8ea0e6ccae8b648d695390a429bf616d2ff5fa306e3"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "d7264152d541f4aca11c17da0dcf2412ee54e85aa3d89b755904b4b008d70adc"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "6d05fa8b1d8ba110f56312b1625555fc54eb5a30bc873410b910e354a681c071"
+    },
+    {
+      "path": "sdk/ontology/objects/AdvertiserIdentity.ts",
+      "sha256": "c5b6615baa526c0a0a1ff7a678070e7cda8d5aba1ecfd49484b2683d2a0b2021"
+    },
+    {
+      "path": "sdk/ontology/objects/CreativeDisclosure.ts",
+      "sha256": "515bdd8db0dc92437232dc68c6da2cd0fe3fd7fa10799143102ba0c0941f44d5"
+    },
+    {
+      "path": "sdk/ontology/objects/DeliveryDisclosure.ts",
+      "sha256": "0277b98e78d306b238211cbe2880e802d68b7ac6ca103f68c215d574ec99f12f"
+    },
+    {
+      "path": "sdk/ontology/objects/LandingEvidence.ts",
+      "sha256": "c1f0c9229c2015f41d4a19730c157f1eaebd99b2234da7397321c0d30b335b16"
+    },
+    {
+      "path": "sdk/ontology/objects/PlatformSourcePolicySnapshot.ts",
+      "sha256": "1bc7bf4af140fab31262b915ba8b8dd21e2f0d6060ebee5d6b438b40a240acb6"
+    },
+    {
+      "path": "sdk/ontology/objects/SourcePolicyApproval.ts",
+      "sha256": "d292b02f7c66524a1b7496f75e1e8102214ea5c77b9d1f19c31b6c55155f1591"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-akashi
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.akashiaddisclosuretransparency.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-akashi")
+  (:iri-base "https://itonami.cloud/ns/akashi-ad-disclosure-transparency#")
+
+  (class :akashi-ad-disclosure-transparency/PlatformSourcePolicySnapshot
+    (:extends [:kotoba/Resource])
+    (:implements [:akashi-ad-disclosure-transparency/DomainGovernedArtifact])
+    (:primary-key :akashi-ad-disclosure-transparency/entityId)
+    (:required [:akashi-ad-disclosure-transparency/entityId :akashi-ad-disclosure-transparency/platformName :akashi-ad-disclosure-transparency/policyUrl :akashi-ad-disclosure-transparency/capturedAt :akashi-ad-disclosure-transparency/policyVersionHash :akashi-ad-disclosure-transparency/isActive])
+    (:invariant "Every CreativeDisclosure must have at least one LandingEvidence linked before the record is considered complete; incomplete chains are flagg")
+    (:meaning "governance"))
+
+  (class :akashi-ad-disclosure-transparency/AdvertiserIdentity
+    (:extends [:kotoba/Resource])
+    (:implements [:akashi-ad-disclosure-transparency/DomainGovernedArtifact])
+    (:primary-key :akashi-ad-disclosure-transparency/entityId)
+    (:required [:akashi-ad-disclosure-transparency/entityId :akashi-ad-disclosure-transparency/disclosedName :akashi-ad-disclosure-transparency/disclosedDomain :akashi-ad-disclosure-transparency/registrationCountry :akashi-ad-disclosure-transparency/firstSeenAt :akashi-ad-disclosure-transparency/lastSeenAt])
+    (:invariant "A PlatformSourcePolicySnapshot cannot be referenced in downstream transparency reports unless it has at least one SourcePolicyApproval with")
+    (:meaning "approval"))
+
+  (class :akashi-ad-disclosure-transparency/CreativeDisclosure
+    (:extends [:kotoba/Resource])
+    (:implements [:akashi-ad-disclosure-transparency/DomainGovernedArtifact])
+    (:primary-key :akashi-ad-disclosure-transparency/entityId)
+    (:required [:akashi-ad-disclosure-transparency/entityId :akashi-ad-disclosure-transparency/creativeTextHash :akashi-ad-disclosure-transparency/creativeMediaHash :akashi-ad-disclosure-transparency/creativeFormat :akashi-ad-disclosure-transparency/disclosedAt :akashi-ad-disclosure-transparency/hasLandingUrl])
+    (:invariant "Two AdvertiserIdentity records sharing the same disclosedName and disclosedDomain within the same platform must be merged; duplicate creatio")
+    (:meaning "identity"))
+
+  (class :akashi-ad-disclosure-transparency/DeliveryDisclosure
+    (:extends [:kotoba/Resource])
+    (:implements [:akashi-ad-disclosure-transparency/DomainGovernedArtifact])
+    (:primary-key :akashi-ad-disclosure-transparency/entityId)
+    (:required [:akashi-ad-disclosure-transparency/entityId :akashi-ad-disclosure-transparency/deliveryStart :akashi-ad-disclosure-transparency/deliveryEnd :akashi-ad-disclosure-transparency/targetRegion :akashi-ad-disclosure-transparency/spendRangeLow :akashi-ad-disclosure-transparency/spendRangeHigh :akashi-ad-disclosure-transparency/impressionRangeLow])
+    (:invariant "deliveryStart must be strictly before deliveryEnd; records violating this ordering are quarantined and excluded from transparency reports.")
+    (:meaning "temporal"))
+
+  (class :akashi-ad-disclosure-transparency/LandingEvidence
+    (:extends [:kotoba/Resource])
+    (:implements [:akashi-ad-disclosure-transparency/DomainGovernedArtifact])
+    (:primary-key :akashi-ad-disclosure-transparency/entityId)
+    (:required [:akashi-ad-disclosure-transparency/entityId :akashi-ad-disclosure-transparency/landingUrl :akashi-ad-disclosure-transparency/landingDomain :akashi-ad-disclosure-transparency/redirectChainLength :akashi-ad-disclosure-transparency/contentHash :akashi-ad-disclosure-transparency/capturedAt])
+    (:invariant "No action may create a record that asserts non-public information; all evidence must originate from already-public platform disclosures as d")
+    (:meaning "boundary"))
+
+  (class :akashi-ad-disclosure-transparency/SourcePolicyApproval
+    (:extends [:kotoba/Resource])
+    (:implements [:akashi-ad-disclosure-transparency/DomainGovernedArtifact])
+    (:primary-key :akashi-ad-disclosure-transparency/entityId)
+    (:required [:akashi-ad-disclosure-transparency/entityId :akashi-ad-disclosure-transparency/approverId :akashi-ad-disclosure-transparency/approvalStatus :akashi-ad-disclosure-transparency/approvedAt :akashi-ad-disclosure-transparency/reviewNotes :akashi-ad-disclosure-transparency/isFinal])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Approval record for a source policy snapshot, tracking review status and approver identity."))
+
+  (relation :akashi-ad-disclosure-transparency/platformSourcePolicyHasAdvertiser
+    (:from :akashi-ad-disclosure-transparency/PlatformSourcePolicySnapshot)
+    (:to :akashi-ad-disclosure-transparency/AdvertiserIdentity)
+    (:foreign-key :akashi-ad-disclosure-transparency/entityId))
+
+  (relation :akashi-ad-disclosure-transparency/advertiserIdentityHasCreativeDisclosure
+    (:from :akashi-ad-disclosure-transparency/AdvertiserIdentity)
+    (:to :akashi-ad-disclosure-transparency/CreativeDisclosure)
+    (:foreign-key :akashi-ad-disclosure-transparency/entityId))
+
+  (relation :akashi-ad-disclosure-transparency/creativeDisclosureHasDeliveryDisclosure
+    (:from :akashi-ad-disclosure-transparency/CreativeDisclosure)
+    (:to :akashi-ad-disclosure-transparency/DeliveryDisclosure)
+    (:foreign-key :akashi-ad-disclosure-transparency/entityId))
+
+  (relation :akashi-ad-disclosure-transparency/creativeDisclosureHasLandingEvidence
+    (:from :akashi-ad-disclosure-transparency/CreativeDisclosure)
+    (:to :akashi-ad-disclosure-transparency/LandingEvidence)
+    (:foreign-key :akashi-ad-disclosure-transparency/entityId))
+
+  (relation :akashi-ad-disclosure-transparency/platformSourcePolicyHasApproval
+    (:from :akashi-ad-disclosure-transparency/PlatformSourcePolicySnapshot)
+    (:to :akashi-ad-disclosure-transparency/SourcePolicyApproval)
+    (:foreign-key :akashi-ad-disclosure-transparency/entityId))
+
+  (action :akashi-ad-disclosure-transparency/ingest-platform-ad-library
+    (:target :akashi-ad-disclosure-transparency/PlatformSourcePolicySnapshot)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Parse a platform ad library fixture and create or update PlatformSourcePolicySnapshot records with captured policy metadata."))
+
+  (action :akashi-ad-disclosure-transparency/approve-source-policy
+    (:target :akashi-ad-disclosure-transparency/SourcePolicyApproval)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a SourcePolicyApproval record linking a PlatformSourcePolicySnapshot to a reviewer with approval status and notes."))
+
+  (action :akashi-ad-disclosure-transparency/capture-landing-evidence
+    (:target :akashi-ad-disclosure-transparency/LandingEvidence)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record landing URL, domain extraction, redirect chain length, and content hash for a creative disclosure."))
+
+  (action :akashi-ad-disclosure-transparency/register-advertiser-identity
+    (:target :akashi-ad-disclosure-transparency/AdvertiserIdentity)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create or upsert an AdvertiserIdentity record from disclosed platform data, tracking first and last seen timestamps."))
+
+  (action :akashi-ad-disclosure-transparency/validate-creative-disclosure
+    (:target :akashi-ad-disclosure-transparency/CreativeDisclosure)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run lexicon shape validation on a CreativeDisclosure record to ensure required hashes and format fields are present and well-formed."))
+
+)
