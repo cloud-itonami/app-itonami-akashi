@@ -19,18 +19,22 @@ import type {
 
 export namespace CreativeDisclosure {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'creativeFormat'
-    | 'creativeMediaHash'
     | 'creativeTextHash'
-    | 'disclosedAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hasLandingUrl'
+    | 'ingestedAt'
+    | 'mediaHash'
+    | 'ontologyVerificationState'
+    | 'platformAdLibraryId'
+    | 'repositoryAnchorId'
+    | 'targetingSummary'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'validationPassed';
 
   export interface Links {
     readonly advertiserIdentity: $SingleLinkAccessor<AdvertiserIdentity>;
@@ -42,33 +46,21 @@ export namespace CreativeDisclosure {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CreativeFormat'
-     */
-    readonly creativeFormat: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CreativeMediaHash'
-     */
-    readonly creativeMediaHash: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'CreativeTextHash'
      */
     readonly creativeTextHash: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DisclosedAt'
-     */
-    readonly disclosedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -96,9 +88,39 @@ export namespace CreativeDisclosure {
     /**
      *   property status: active
      *
-     *   display name: 'HasLandingUrl'
+     *   display name: 'IngestedAt'
      */
-    readonly hasLandingUrl: $PropType['boolean'] | undefined;
+    readonly ingestedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'MediaHash'
+     */
+    readonly mediaHash: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PlatformAdLibraryId'
+     */
+    readonly platformAdLibraryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetingSummary'
+     */
+    readonly targetingSummary: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -111,6 +133,12 @@ export namespace CreativeDisclosure {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ValidationPassed'
+     */
+    readonly validationPassed: $PropType['boolean'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -141,7 +169,7 @@ export interface CreativeDisclosure extends $ObjectTypeDefinition {
     strictProps: CreativeDisclosure.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CreativeDisclosure';
-    description: 'Text and media hash evidence for individual ad creatives as disclosed in platform ad libraries.';
+    description: 'A creative asset disclosure record containing text, media hashes, and targeting summaries as published in a platform ad library.';
     displayName: 'Creative Disclosure';
     icon: {
       type: 'blueprint';
@@ -150,10 +178,10 @@ export interface CreativeDisclosure extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       advertiserIdentity: $ObjectMetadata.Link<AdvertiserIdentity, false>;
@@ -167,33 +195,21 @@ export interface CreativeDisclosure extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CreativeFormat'
-       */
-      creativeFormat: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CreativeMediaHash'
-       */
-      creativeMediaHash: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'CreativeTextHash'
        */
       creativeTextHash: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DisclosedAt'
-       */
-      disclosedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -221,9 +237,39 @@ export interface CreativeDisclosure extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HasLandingUrl'
+       *   display name: 'IngestedAt'
        */
-      hasLandingUrl: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ingestedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'MediaHash'
+       */
+      mediaHash: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PlatformAdLibraryId'
+       */
+      platformAdLibraryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetingSummary'
+       */
+      targetingSummary: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -236,6 +282,12 @@ export interface CreativeDisclosure extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ValidationPassed'
+       */
+      validationPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
     };
     rid: 'ri.CreativeDisclosure';
     status: 'ACTIVE';

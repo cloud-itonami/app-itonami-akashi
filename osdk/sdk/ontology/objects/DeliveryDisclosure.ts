@@ -17,6 +17,7 @@ import type {
 
 export namespace DeliveryDisclosure {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'deliveryEnd'
     | 'deliveryStart'
@@ -25,9 +26,11 @@ export namespace DeliveryDisclosure {
     | 'executionMode'
     | 'governanceStatus'
     | 'impressionRangeLow'
+    | 'ontologyVerificationState'
+    | 'regionCode'
+    | 'repositoryAnchorId'
     | 'spendRangeHigh'
     | 'spendRangeLow'
-    | 'targetRegion'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -36,6 +39,12 @@ export namespace DeliveryDisclosure {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,6 +96,24 @@ export namespace DeliveryDisclosure {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegionCode'
+     */
+    readonly regionCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'SpendRangeHigh'
      */
     readonly spendRangeHigh: $PropType['double'] | undefined;
@@ -96,12 +123,6 @@ export namespace DeliveryDisclosure {
      *   display name: 'SpendRangeLow'
      */
     readonly spendRangeLow: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TargetRegion'
-     */
-    readonly targetRegion: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +165,7 @@ export interface DeliveryDisclosure extends $ObjectTypeDefinition {
     strictProps: DeliveryDisclosure.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DeliveryDisclosure';
-    description: 'Delivery period, region, spend range, and impression range data as disclosed by platforms.';
+    description: 'A delivery disclosure record capturing period, region, spend range, and impression range as published by a platform.';
     displayName: 'Delivery Disclosure';
     icon: {
       type: 'blueprint';
@@ -153,10 +174,10 @@ export interface DeliveryDisclosure extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       creativeDisclosure: $ObjectMetadata.Link<CreativeDisclosure, false>;
@@ -165,6 +186,12 @@ export interface DeliveryDisclosure extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,6 +243,24 @@ export interface DeliveryDisclosure extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegionCode'
+       */
+      regionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'SpendRangeHigh'
        */
       spendRangeHigh: $PropertyDef<'double', 'nullable', 'single'>;
@@ -225,12 +270,6 @@ export interface DeliveryDisclosure extends $ObjectTypeDefinition {
        *   display name: 'SpendRangeLow'
        */
       spendRangeLow: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TargetRegion'
-       */
-      targetRegion: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

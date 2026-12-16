@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace captureLandingEvidence {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     capturedAt: {
       displayName: 'CapturedAt';
       multiplicity: false;
@@ -20,7 +26,7 @@ export namespace captureLandingEvidence {
     contentHash: {
       displayName: 'ContentHash';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
     createdAt: {
@@ -53,23 +59,41 @@ export namespace captureLandingEvidence {
       nullable: false;
       type: 'string';
     };
-    landingDomain: {
-      displayName: 'LandingDomain';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     landingUrl: {
       displayName: 'LandingUrl';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
+    malakFlagged: {
+      displayName: 'MalakFlagged';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     redirectChainLength: {
       displayName: 'RedirectChainLength';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    resolvedDomain: {
+      displayName: 'ResolvedDomain';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,12 +110,14 @@ export namespace captureLandingEvidence {
   };
 
   /**
-   * Record landing URL, domain extraction, redirect chain length, and content hash for a creative disclosure.
+   * Captures landing URL, redirect chain, and content hash evidence for a creative disclosure, flagging malak candidates.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly capturedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly contentHash?: ActionParam.PrimitiveType<'string'> | null;
+    readonly contentHash: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,11 +129,17 @@ export namespace captureLandingEvidence {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly landingDomain: ActionParam.PrimitiveType<'string'>;
-
     readonly landingUrl: ActionParam.PrimitiveType<'string'>;
 
-    readonly redirectChainLength: ActionParam.PrimitiveType<'integer'>;
+    readonly malakFlagged?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly redirectChainLength?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly resolvedDomain: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace captureLandingEvidence {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record landing URL, domain extraction, redirect chain length, and content hash for a creative disclosure.
+     * Captures landing URL, redirect chain, and content hash evidence for a creative disclosure, flagging malak candidates.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: captureLandingEvidence.Params,
@@ -132,29 +164,33 @@ export namespace captureLandingEvidence {
 }
 
 /**
- * Record landing URL, domain extraction, redirect chain length, and content hash for a creative disclosure.
+ * Captures landing URL, redirect chain, and content hash evidence for a creative disclosure, flagging malak candidates.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [capturedAt]
- * @param {ActionParam.PrimitiveType<"string">} [contentHash]
+ * @param {ActionParam.PrimitiveType<"string">} contentHash
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} landingDomain
  * @param {ActionParam.PrimitiveType<"string">} landingUrl
- * @param {ActionParam.PrimitiveType<"integer">} redirectChainLength
+ * @param {ActionParam.PrimitiveType<"boolean">} [malakFlagged]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} [redirectChainLength]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} resolvedDomain
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface captureLandingEvidence extends ActionDefinition<captureLandingEvidence.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'captureLandingEvidence';
-    description: 'Record landing URL, domain extraction, redirect chain length, and content hash for a creative disclosure.';
+    description: 'Captures landing URL, redirect chain, and content hash evidence for a creative disclosure, flagging malak candidates.';
     displayName: 'Capture Landing Evidence';
     modifiedEntities: {
       LandingEvidence: {

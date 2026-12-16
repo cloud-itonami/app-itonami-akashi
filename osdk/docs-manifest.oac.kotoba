@@ -1,0 +1,78 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-akashi
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.akashiaddisclosuretransparency.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-akashi")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 11)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "COVERAGE.md")
+    (:md/role :doc)
+    (:md/bytes 5825)
+    (:md/sha256 "267dcf3a4cc4f40351b4b8df94018cdc54d56e226d776a272927e1c017a73a35"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "MATURITY.md")
+    (:md/role :doc)
+    (:md/bytes 6352)
+    (:md/sha256 "c2674a62436e6f03bb9d19f73f51ebaf3aec6c6f4a2f9e89e8e7a0bdd066d9f4"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 6880)
+    (:md/sha256 "40241147bc4016bae2bf7728febd584155251bd5936e4d29b10cba131d929b9d"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "docs/adapters.md")
+    (:md/role :doc)
+    (:md/bytes 2566)
+    (:md/sha256 "cf7aa3a3b9e651a2167537f40e5878c4ffdb87dc1e9665a61f09351a2dd870e2"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "docs/lexicons.md")
+    (:md/role :doc)
+    (:md/bytes 1833)
+    (:md/sha256 "5e5d7390f818fe551a4af2b8e51ae9d5e01f49c2756e2d5528aaef76f163eb4d"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "docs/methods.md")
+    (:md/role :doc)
+    (:md/bytes 717)
+    (:md/sha256 "73ab4c342636d606c6c65803d25b4d34182013d4ca2976a29f465bfea34e150d"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "docs/registry.md")
+    (:md/role :doc)
+    (:md/bytes 936)
+    (:md/sha256 "ade33d966f96bdd47569fad05daf0a6d789b829660c731db548a1da2eba8a377"))
+
+  (instance :gov/DocumentationArtifact :md/doc-8
+    (:md/path "wire/fixtures/closure/README.md")
+    (:md/role :readme)
+    (:md/bytes 421)
+    (:md/sha256 "f23c04b5e42c3017887739c4ac7cb3ad89c601dde492709f13572e0744f1e4f6"))
+
+  (instance :gov/DocumentationArtifact :md/doc-9
+    (:md/path "wire/fixtures/dry_run/README.md")
+    (:md/role :readme)
+    (:md/bytes 393)
+    (:md/sha256 "104aba743e191617d7ad67806ca64caf8a323dd72101c1bcfb098220e17a1ef5"))
+
+  (instance :gov/DocumentationArtifact :md/doc-10
+    (:md/path "wire/fixtures/platform_ad_library/README.md")
+    (:md/role :readme)
+    (:md/bytes 1053)
+    (:md/sha256 "41b69113e157aea60f0668161977c5fb7d4f0d21656b81694833cfb0e984a22c"))
+
+  (instance :gov/DocumentationArtifact :md/doc-11
+    (:md/path "wire/fixtures/regulator_bulk/README.md")
+    (:md/role :readme)
+    (:md/bytes 815)
+    (:md/sha256 "55044e917809d551d613f86a1538305210c855c1f3550151a824601fff9b8aee"))
+
+)

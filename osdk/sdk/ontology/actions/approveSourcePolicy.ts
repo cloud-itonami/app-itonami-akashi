@@ -11,14 +11,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace approveSourcePolicy {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    approvalStatus: {
-      displayName: 'ApprovalStatus';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    approvedAt: {
-      displayName: 'ApprovedAt';
+    approvalTimestamp: {
+      displayName: 'ApprovalTimestamp';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
@@ -27,6 +21,12 @@ export namespace approveSourcePolicy {
       displayName: 'ApproverId';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -53,20 +53,26 @@ export namespace approveSourcePolicy {
       nullable: false;
       type: 'string';
     };
+    governanceGate: {
+      displayName: 'GovernanceGate';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isFinal: {
-      displayName: 'IsFinal';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    reviewNotes: {
-      displayName: 'ReviewNotes';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -86,14 +92,14 @@ export namespace approveSourcePolicy {
   };
 
   /**
-   * Create a SourcePolicyApproval record linking a PlatformSourcePolicySnapshot to a reviewer with approval status and notes.
+   * Creates a governance approval record for a source policy snapshot, binding validation digest to execution mode.
    */
   export interface Params {
-    readonly approvalStatus: ActionParam.PrimitiveType<'string'>;
-
-    readonly approvedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly approvalTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly approverId: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,11 +109,13 @@ export namespace approveSourcePolicy {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly governanceGate: ActionParam.PrimitiveType<'string'>;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isFinal?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly reviewNotes?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +125,7 @@ export namespace approveSourcePolicy {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create a SourcePolicyApproval record linking a PlatformSourcePolicySnapshot to a reviewer with approval status and notes.
+     * Creates a governance approval record for a source policy snapshot, binding validation digest to execution mode.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: approveSourcePolicy.Params,
@@ -132,29 +140,30 @@ export namespace approveSourcePolicy {
 }
 
 /**
- * Create a SourcePolicyApproval record linking a PlatformSourcePolicySnapshot to a reviewer with approval status and notes.
+ * Creates a governance approval record for a source policy snapshot, binding validation digest to execution mode.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} approvalStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} approvedAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} approvalTimestamp
  * @param {ActionParam.PrimitiveType<"string">} approverId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"string">} governanceGate
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isFinal]
- * @param {ActionParam.PrimitiveType<"string">} [reviewNotes]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface approveSourcePolicy extends ActionDefinition<approveSourcePolicy.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'approveSourcePolicy';
-    description: 'Create a SourcePolicyApproval record linking a PlatformSourcePolicySnapshot to a reviewer with approval status and notes.';
+    description: 'Creates a governance approval record for a source policy snapshot, binding validation digest to execution mode.';
     displayName: 'Approve Source Policy';
     modifiedEntities: {
       SourcePolicyApproval: {

@@ -14,9 +14,11 @@ export {
   AdvertiserIdentity,
   CreativeDisclosure,
   DeliveryDisclosure,
+  RepositoryAnchor,
   LandingEvidence,
-  PlatformSourcePolicySnapshot,
+  SekaiShushuDomain,
   SourcePolicyApproval,
+  SourcePolicySnapshot,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,98 +34,118 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-akashi under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
-
-export const objPlatformSourcePolicySnapshot = defineObject({
-  apiName: "PlatformSourcePolicySnapshot",
-  displayName: "Platform Source Policy Snapshot",
-  pluralDisplayName: "Platform Source Policy Snapshots",
-  description: "Immutable snapshot of a platform's advertising disclosure policy at a point in time, captured from public policy pages.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    platformName: str(),
-    policyUrl: str(),
-    capturedAt: ts(),
-    policyVersionHash: str(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
 
 export const objAdvertiserIdentity = defineObject({
   apiName: "AdvertiserIdentity",
   displayName: "Advertiser Identity",
   pluralDisplayName: "Advertiser Identitys",
-  description: "Advertiser identity as disclosed by source platforms in their ad libraries.",
+  description: "An advertiser identity as disclosed by a source platform's ad library, including legal name, registration details, and verification status.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    disclosedName: str(),
-    disclosedDomain: str(),
+    disclosedLegalName: str(),
     registrationCountry: str(),
-    firstSeenAt: ts(),
-    lastSeenAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    verificationStatus: str(),
+    firstSeenTimestamp: ts(),
+    isActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -132,21 +155,25 @@ export const objCreativeDisclosure = defineObject({
   apiName: "CreativeDisclosure",
   displayName: "Creative Disclosure",
   pluralDisplayName: "Creative Disclosures",
-  description: "Text and media hash evidence for individual ad creatives as disclosed in platform ad libraries.",
+  description: "A creative asset disclosure record containing text, media hashes, and targeting summaries as published in a platform ad library.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     creativeTextHash: str(),
-    creativeMediaHash: str(),
-    creativeFormat: str(),
-    disclosedAt: ts(),
-    hasLandingUrl: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    mediaHash: str(),
+    targetingSummary: str(),
+    platformAdLibraryId: str(),
+    ingestedAt: ts(),
+    validationPassed: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -156,7 +183,7 @@ export const objDeliveryDisclosure = defineObject({
   apiName: "DeliveryDisclosure",
   displayName: "Delivery Disclosure",
   pluralDisplayName: "Delivery Disclosures",
-  description: "Delivery period, region, spend range, and impression range data as disclosed by platforms.",
+  description: "A delivery disclosure record capturing period, region, spend range, and impression range as published by a platform.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -164,14 +191,17 @@ export const objDeliveryDisclosure = defineObject({
     entityId: str(),
     deliveryStart: ts(),
     deliveryEnd: ts(),
-    targetRegion: str(),
+    regionCode: str(),
     spendRangeLow: dbl(),
     spendRangeHigh: dbl(),
     impressionRangeLow: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -181,21 +211,51 @@ export const objLandingEvidence = defineObject({
   apiName: "LandingEvidence",
   displayName: "Landing Evidence",
   pluralDisplayName: "Landing Evidences",
-  description: "Landing URL, domain, redirect chain, and content hash evidence captured from ad creatives.",
+  description: "Evidence captured from an ad's landing URL including domain, redirect chain, and content hash.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     landingUrl: str(),
-    landingDomain: str(),
-    redirectChainLength: int(),
+    resolvedDomain: str(),
     contentHash: str(),
+    redirectChainLength: int(),
     capturedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    malakFlagged: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objSourcePolicySnapshot = defineObject({
+  apiName: "SourcePolicySnapshot",
+  displayName: "Source Policy Snapshot",
+  pluralDisplayName: "Source Policy Snapshots",
+  description: "A point-in-time snapshot of a platform's advertising source policy, including disclosure requirements and enforcement posture.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    platformName: str(),
+    policyVersion: str(),
+    disclosureRequired: bool(),
+    snapshotTakenAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -205,47 +265,25 @@ export const objSourcePolicyApproval = defineObject({
   apiName: "SourcePolicyApproval",
   displayName: "Source Policy Approval",
   pluralDisplayName: "Source Policy Approvals",
-  description: "Approval record for a source policy snapshot, tracking review status and approver identity.",
+  description: "An approval record for a source policy snapshot, documenting who approved it and under what governance gates.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     approverId: str(),
-    approvalStatus: str(),
-    approvedAt: ts(),
-    reviewNotes: str(),
-    isFinal: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    approvalTimestamp: ts(),
+    governanceGate: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
-});
-
-export const linkPlatformSourcePolicyHasAdvertiser = defineLink({
-  apiName: "platformSourcePolicyHasAdvertiser",
-  one: {
-    object: objPlatformSourcePolicySnapshot,
-    metadata: {
-      apiName: "advertiserIdentities",
-      displayName: "advertiserIdentities",
-      pluralDisplayName: "advertiserIdentities",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objAdvertiserIdentity,
-    metadata: {
-      apiName: "sourcePolicySnapshots",
-      displayName: "sourcePolicySnapshots",
-      pluralDisplayName: "sourcePolicySnapshots",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
 });
 
 export const linkAdvertiserIdentityHasCreativeDisclosure = defineLink({
@@ -317,10 +355,10 @@ export const linkCreativeDisclosureHasLandingEvidence = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkPlatformSourcePolicyHasApproval = defineLink({
-  apiName: "platformSourcePolicyHasApproval",
+export const linkSourcePolicySnapshotApprovedByApproval = defineLink({
+  apiName: "sourcePolicySnapshotApprovedByApproval",
   one: {
-    object: objPlatformSourcePolicySnapshot,
+    object: objSourcePolicySnapshot,
     metadata: {
       apiName: "approvals",
       displayName: "approvals",
@@ -340,17 +378,86 @@ export const linkPlatformSourcePolicyHasApproval = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const actionIngestPlatformAdLibrary = defineCreateObjectAction({
-  objectType: objPlatformSourcePolicySnapshot,
-  apiName: "ingest-platform-ad-library",
-  displayName: "Ingest Platform Ad Library",
-  description: "Parse a platform ad library fixture and create or update PlatformSourcePolicySnapshot records with captured policy metadata.",
+export const linkSourcePolicySnapshotGovernsAdvertiserIdentity = defineLink({
+  apiName: "sourcePolicySnapshotGovernsAdvertiserIdentity",
+  one: {
+    object: objSourcePolicySnapshot,
+    metadata: {
+      apiName: "governedAdvertiserIdentities",
+      displayName: "governedAdvertiserIdentities",
+      pluralDisplayName: "governedAdvertiserIdentities",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objAdvertiserIdentity,
+    metadata: {
+      apiName: "governingSourcePolicySnapshot",
+      displayName: "governingSourcePolicySnapshot",
+      pluralDisplayName: "governingSourcePolicySnapshot",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "akashiAdDisclosureTransparencyToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "akashiAdDisclosureTransparencyGovernedRecords",
+      displayName: "akashiAdDisclosureTransparencyGovernedRecords",
+      pluralDisplayName: "akashiAdDisclosureTransparencyGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objAdvertiserIdentity,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "akashiAdDisclosureTransparencyToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "akashiAdDisclosureTransparencyDomainItems",
+      displayName: "akashiAdDisclosureTransparencyDomainItems",
+      pluralDisplayName: "akashiAdDisclosureTransparencyDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objAdvertiserIdentity,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionRegisterAdvertiserIdentity = defineCreateObjectAction({
+  objectType: objAdvertiserIdentity,
+  apiName: "register-advertiser-identity",
+  displayName: "Register Advertiser Identity",
+  description: "Registers a new advertiser identity extracted from a platform ad library disclosure into the EAVT graph.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    platformName: reqStr(),
-    policyUrl: reqStr(),
-    capturedAt: reqTs(),
+    disclosedLegalName: reqStr(),
+    registrationCountry: reqStr(),
+    verificationStatus: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -359,17 +466,17 @@ export const actionIngestPlatformAdLibrary = defineCreateObjectAction({
   },
 });
 
-export const actionApproveSourcePolicy = defineCreateObjectAction({
-  objectType: objSourcePolicyApproval,
-  apiName: "approve-source-policy",
-  displayName: "Approve Source Policy",
-  description: "Create a SourcePolicyApproval record linking a PlatformSourcePolicySnapshot to a reviewer with approval status and notes.",
+export const actionIngestPlatformAdLibrary = defineCreateObjectAction({
+  objectType: objCreativeDisclosure,
+  apiName: "ingest-platform-ad-library",
+  displayName: "Ingest Platform Ad Library",
+  description: "Parses and ingests a platform ad library fixture or live capture into creative disclosure records with lexicon shape validation.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    approverId: reqStr(),
-    approvalStatus: reqStr(),
-    approvedAt: reqTs(),
+    creativeTextHash: reqStr(),
+    mediaHash: reqStr(),
+    targetingSummary: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -382,32 +489,13 @@ export const actionCaptureLandingEvidence = defineCreateObjectAction({
   objectType: objLandingEvidence,
   apiName: "capture-landing-evidence",
   displayName: "Capture Landing Evidence",
-  description: "Record landing URL, domain extraction, redirect chain length, and content hash for a creative disclosure.",
+  description: "Captures landing URL, redirect chain, and content hash evidence for a creative disclosure, flagging malak candidates.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     landingUrl: reqStr(),
-    landingDomain: reqStr(),
-    redirectChainLength: reqInt(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionRegisterAdvertiserIdentity = defineCreateObjectAction({
-  objectType: objAdvertiserIdentity,
-  apiName: "register-advertiser-identity",
-  displayName: "Register Advertiser Identity",
-  description: "Create or upsert an AdvertiserIdentity record from disclosed platform data, tracking first and last seen timestamps.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    disclosedName: reqStr(),
-    disclosedDomain: reqStr(),
-    registrationCountry: reqStr(),
+    resolvedDomain: reqStr(),
+    contentHash: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -420,13 +508,32 @@ export const actionValidateCreativeDisclosure = defineCreateObjectAction({
   objectType: objCreativeDisclosure,
   apiName: "validate-creative-disclosure",
   displayName: "Validate Creative Disclosure",
-  description: "Run lexicon shape validation on a CreativeDisclosure record to ensure required hashes and format fields are present and well-formed.",
+  description: "Runs lexicon shape validation on a creative disclosure record and sets the validationPassed flag.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     creativeTextHash: reqStr(),
-    creativeMediaHash: reqStr(),
-    creativeFormat: reqStr(),
+    mediaHash: reqStr(),
+    targetingSummary: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionApproveSourcePolicy = defineCreateObjectAction({
+  objectType: objSourcePolicyApproval,
+  apiName: "approve-source-policy",
+  displayName: "Approve Source Policy",
+  description: "Creates a governance approval record for a source policy snapshot, binding validation digest to execution mode.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    approverId: reqStr(),
+    approvalTimestamp: reqTs(),
+    governanceGate: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
