@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PlatformSourcePolicySnapshot } from './PlatformSourcePolicySnapshot.js';
+import type { SourcePolicySnapshot } from './SourcePolicySnapshot.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,42 +17,43 @@ import type {
 
 export namespace SourcePolicyApproval {
   export type PropertyKeys =
-    | 'approvalStatus'
-    | 'approvedAt'
+    | 'approvalTimestamp'
     | 'approverId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'governanceGate'
     | 'governanceStatus'
-    | 'isFinal'
-    | 'reviewNotes'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourcePolicySnapshot: $SingleLinkAccessor<PlatformSourcePolicySnapshot>;
+    readonly sourcePolicySnapshot: $SingleLinkAccessor<SourcePolicySnapshot>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ApprovalStatus'
+     *   display name: 'ApprovalTimestamp'
      */
-    readonly approvalStatus: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ApprovedAt'
-     */
-    readonly approvedAt: $PropType['timestamp'] | undefined;
+    readonly approvalTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ApproverId'
      */
     readonly approverId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +81,27 @@ export namespace SourcePolicyApproval {
     /**
      *   property status: active
      *
+     *   display name: 'GovernanceGate'
+     */
+    readonly governanceGate: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsFinal'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isFinal: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReviewNotes'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly reviewNotes: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +144,7 @@ export interface SourcePolicyApproval extends $ObjectTypeDefinition {
     strictProps: SourcePolicyApproval.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SourcePolicyApproval';
-    description: 'Approval record for a source policy snapshot, tracking review status and approver identity.';
+    description: 'An approval record for a source policy snapshot, documenting who approved it and under what governance gates.';
     displayName: 'Source Policy Approval';
     icon: {
       type: 'blueprint';
@@ -146,13 +153,13 @@ export interface SourcePolicyApproval extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourcePolicySnapshot: $ObjectMetadata.Link<PlatformSourcePolicySnapshot, false>;
+      sourcePolicySnapshot: $ObjectMetadata.Link<SourcePolicySnapshot, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,21 +168,21 @@ export interface SourcePolicyApproval extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ApprovalStatus'
+       *   display name: 'ApprovalTimestamp'
        */
-      approvalStatus: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ApprovedAt'
-       */
-      approvedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      approvalTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ApproverId'
        */
       approverId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +210,27 @@ export interface SourcePolicyApproval extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'GovernanceGate'
+       */
+      governanceGate: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsFinal'
+       *   display name: 'OntologyVerificationState'
        */
-      isFinal: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewNotes'
+       *   display name: 'RepositoryAnchorId'
        */
-      reviewNotes: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

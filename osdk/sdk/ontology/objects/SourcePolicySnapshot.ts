@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AdvertiserIdentity } from './AdvertiserIdentity.js';
 import type { SourcePolicyApproval } from './SourcePolicyApproval.js';
+import type { AdvertiserIdentity } from './AdvertiserIdentity.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,39 +16,47 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PlatformSourcePolicySnapshot {
+export namespace SourcePolicySnapshot {
   export type PropertyKeys =
-    | 'capturedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'disclosureRequired'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
+    | 'ontologyVerificationState'
     | 'platformName'
-    | 'policyUrl'
-    | 'policyVersionHash'
+    | 'policyVersion'
+    | 'repositoryAnchorId'
+    | 'snapshotTakenAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly advertiserIdentities: AdvertiserIdentity.ObjectSet;
     readonly approvals: SourcePolicyApproval.ObjectSet;
+    readonly governedAdvertiserIdentities: AdvertiserIdentity.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CapturedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly capturedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DisclosureRequired'
+     */
+    readonly disclosureRequired: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -76,9 +84,9 @@ export namespace PlatformSourcePolicySnapshot {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,15 +96,21 @@ export namespace PlatformSourcePolicySnapshot {
     /**
      *   property status: active
      *
-     *   display name: 'PolicyUrl'
+     *   display name: 'PolicyVersion'
      */
-    readonly policyUrl: $PropType['string'] | undefined;
+    readonly policyVersion: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PolicyVersionHash'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly policyVersionHash: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SnapshotTakenAt'
+     */
+    readonly snapshotTakenAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +126,35 @@ export namespace PlatformSourcePolicySnapshot {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PlatformSourcePolicySnapshot, PlatformSourcePolicySnapshot.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<SourcePolicySnapshot, SourcePolicySnapshot.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PlatformSourcePolicySnapshot.Props = keyof PlatformSourcePolicySnapshot.Props,
-  > = $Osdk.Instance<PlatformSourcePolicySnapshot, OPTIONS, K>;
+    K extends keyof SourcePolicySnapshot.Props = keyof SourcePolicySnapshot.Props,
+  > = $Osdk.Instance<SourcePolicySnapshot, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PlatformSourcePolicySnapshot.Props = keyof PlatformSourcePolicySnapshot.Props,
+    K extends keyof SourcePolicySnapshot.Props = keyof SourcePolicySnapshot.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PlatformSourcePolicySnapshot extends $ObjectTypeDefinition {
+export interface SourcePolicySnapshot extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PlatformSourcePolicySnapshot';
+  apiName: 'SourcePolicySnapshot';
   primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PlatformSourcePolicySnapshot.ObjectSet;
-    props: PlatformSourcePolicySnapshot.Props;
-    linksType: PlatformSourcePolicySnapshot.Links;
-    strictProps: PlatformSourcePolicySnapshot.StrictProps;
+    objectSet: SourcePolicySnapshot.ObjectSet;
+    props: SourcePolicySnapshot.Props;
+    linksType: SourcePolicySnapshot.Links;
+    strictProps: SourcePolicySnapshot.StrictProps;
     requiredProps: 'entityId';
-    apiName: 'PlatformSourcePolicySnapshot';
-    description: "Immutable snapshot of a platform's advertising disclosure policy at a point in time, captured from public policy pages.";
-    displayName: 'Platform Source Policy Snapshot';
+    apiName: 'SourcePolicySnapshot';
+    description: "A point-in-time snapshot of a platform's advertising source policy, including disclosure requirements and enforcement posture.";
+    displayName: 'Source Policy Snapshot';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,14 +162,14 @@ export interface PlatformSourcePolicySnapshot extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      advertiserIdentities: $ObjectMetadata.Link<AdvertiserIdentity, true>;
       approvals: $ObjectMetadata.Link<SourcePolicyApproval, true>;
+      governedAdvertiserIdentities: $ObjectMetadata.Link<AdvertiserIdentity, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,15 +178,21 @@ export interface PlatformSourcePolicySnapshot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CapturedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      capturedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DisclosureRequired'
+       */
+      disclosureRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,9 +220,9 @@ export interface PlatformSourcePolicySnapshot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,15 +232,21 @@ export interface PlatformSourcePolicySnapshot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PolicyUrl'
+       *   display name: 'PolicyVersion'
        */
-      policyUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      policyVersion: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PolicyVersionHash'
+       *   display name: 'RepositoryAnchorId'
        */
-      policyVersionHash: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SnapshotTakenAt'
+       */
+      snapshotTakenAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,7 +260,7 @@ export interface PlatformSourcePolicySnapshot extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.PlatformSourcePolicySnapshot';
+    rid: 'ri.SourcePolicySnapshot';
     status: 'ACTIVE';
     titleProperty: 'entityId';
     type: 'object';
@@ -242,15 +268,13 @@ export interface PlatformSourcePolicySnapshot extends $ObjectTypeDefinition {
   };
 }
 
-export const PlatformSourcePolicySnapshot = {
+export const SourcePolicySnapshot = {
   type: 'object',
-  apiName: 'PlatformSourcePolicySnapshot',
+  apiName: 'SourcePolicySnapshot',
   osdkMetadata: $osdkMetadata,
   primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PlatformSourcePolicySnapshot',
+    rid: 'ri.SourcePolicySnapshot',
   },
-} satisfies PlatformSourcePolicySnapshot & {
-  internalDoNotUseMetadata: { rid: string };
-} as PlatformSourcePolicySnapshot;
+} satisfies SourcePolicySnapshot & { internalDoNotUseMetadata: { rid: string } } as SourcePolicySnapshot;

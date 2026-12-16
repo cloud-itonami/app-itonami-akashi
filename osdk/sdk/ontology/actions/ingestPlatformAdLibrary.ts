@@ -11,17 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace ingestPlatformAdLibrary {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    capturedAt: {
-      displayName: 'CapturedAt';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    creativeTextHash: {
+      displayName: 'CreativeTextHash';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,28 +53,40 @@ export namespace ingestPlatformAdLibrary {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    ingestedAt: {
+      displayName: 'IngestedAt';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'timestamp';
     };
-    platformName: {
-      displayName: 'PlatformName';
+    mediaHash: {
+      displayName: 'MediaHash';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    policyUrl: {
-      displayName: 'PolicyUrl';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    policyVersionHash: {
-      displayName: 'PolicyVersionHash';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    platformAdLibraryId: {
+      displayName: 'PlatformAdLibraryId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetingSummary: {
+      displayName: 'TargetingSummary';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -83,15 +101,23 @@ export namespace ingestPlatformAdLibrary {
       nullable: false;
       type: 'string';
     };
+    validationPassed: {
+      displayName: 'ValidationPassed';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
   };
 
   /**
-   * Parse a platform ad library fixture and create or update PlatformSourcePolicySnapshot records with captured policy metadata.
+   * Parses and ingests a platform ad library fixture or live capture into creative disclosure records with lexicon shape validation.
    */
   export interface Params {
-    readonly capturedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly creativeTextHash: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -101,23 +127,29 @@ export namespace ingestPlatformAdLibrary {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ingestedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly platformName: ActionParam.PrimitiveType<'string'>;
+    readonly mediaHash: ActionParam.PrimitiveType<'string'>;
 
-    readonly policyUrl: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly policyVersionHash?: ActionParam.PrimitiveType<'string'> | null;
+    readonly platformAdLibraryId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly targetingSummary: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly validationPassed?: ActionParam.PrimitiveType<'boolean'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Parse a platform ad library fixture and create or update PlatformSourcePolicySnapshot records with captured policy metadata.
+     * Parses and ingests a platform ad library fixture or live capture into creative disclosure records with lexicon shape validation.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: ingestPlatformAdLibrary.Params,
@@ -132,32 +164,36 @@ export namespace ingestPlatformAdLibrary {
 }
 
 /**
- * Parse a platform ad library fixture and create or update PlatformSourcePolicySnapshot records with captured policy metadata.
+ * Parses and ingests a platform ad library fixture or live capture into creative disclosure records with lexicon shape validation.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} capturedAt
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} creativeTextHash
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"string">} platformName
- * @param {ActionParam.PrimitiveType<"string">} policyUrl
- * @param {ActionParam.PrimitiveType<"string">} [policyVersionHash]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [ingestedAt]
+ * @param {ActionParam.PrimitiveType<"string">} mediaHash
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [platformAdLibraryId]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetingSummary
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"boolean">} [validationPassed]
  */
 export interface ingestPlatformAdLibrary extends ActionDefinition<ingestPlatformAdLibrary.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'ingestPlatformAdLibrary';
-    description: 'Parse a platform ad library fixture and create or update PlatformSourcePolicySnapshot records with captured policy metadata.';
+    description: 'Parses and ingests a platform ad library fixture or live capture into creative disclosure records with lexicon shape validation.';
     displayName: 'Ingest Platform Ad Library';
     modifiedEntities: {
-      PlatformSourcePolicySnapshot: {
+      CreativeDisclosure: {
         created: true;
         modified: false;
       };

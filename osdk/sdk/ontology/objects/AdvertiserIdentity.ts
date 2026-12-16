@@ -1,8 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PlatformSourcePolicySnapshot } from './PlatformSourcePolicySnapshot.js';
 import type { CreativeDisclosure } from './CreativeDisclosure.js';
+import type { SourcePolicySnapshot } from './SourcePolicySnapshot.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,25 +20,36 @@ import type {
 
 export namespace AdvertiserIdentity {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'disclosedDomain'
-    | 'disclosedName'
+    | 'disclosedLegalName'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'firstSeenAt'
+    | 'firstSeenTimestamp'
     | 'governanceStatus'
-    | 'lastSeenAt'
+    | 'isActive'
+    | 'ontologyVerificationState'
     | 'registrationCountry'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verificationStatus';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly creativeDisclosures: CreativeDisclosure.ObjectSet;
-    readonly sourcePolicySnapshots: $SingleLinkAccessor<PlatformSourcePolicySnapshot>;
+    readonly governingSourcePolicySnapshot: $SingleLinkAccessor<SourcePolicySnapshot>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,15 +59,9 @@ export namespace AdvertiserIdentity {
     /**
      *   property status: active
      *
-     *   display name: 'DisclosedDomain'
+     *   display name: 'DisclosedLegalName'
      */
-    readonly disclosedDomain: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DisclosedName'
-     */
-    readonly disclosedName: $PropType['string'] | undefined;
+    readonly disclosedLegalName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,9 +83,9 @@ export namespace AdvertiserIdentity {
     /**
      *   property status: active
      *
-     *   display name: 'FirstSeenAt'
+     *   display name: 'FirstSeenTimestamp'
      */
-    readonly firstSeenAt: $PropType['timestamp'] | undefined;
+    readonly firstSeenTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -88,15 +95,27 @@ export namespace AdvertiserIdentity {
     /**
      *   property status: active
      *
-     *   display name: 'LastSeenAt'
+     *   display name: 'IsActive'
      */
-    readonly lastSeenAt: $PropType['timestamp'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'RegistrationCountry'
      */
     readonly registrationCountry: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,6 +128,12 @@ export namespace AdvertiserIdentity {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerificationStatus'
+     */
+    readonly verificationStatus: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -139,7 +164,7 @@ export interface AdvertiserIdentity extends $ObjectTypeDefinition {
     strictProps: AdvertiserIdentity.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AdvertiserIdentity';
-    description: 'Advertiser identity as disclosed by source platforms in their ad libraries.';
+    description: "An advertiser identity as disclosed by a source platform's ad library, including legal name, registration details, and verification status.";
     displayName: 'Advertiser Identity';
     icon: {
       type: 'blueprint';
@@ -148,19 +173,27 @@ export interface AdvertiserIdentity extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       creativeDisclosures: $ObjectMetadata.Link<CreativeDisclosure, true>;
-      sourcePolicySnapshots: $ObjectMetadata.Link<PlatformSourcePolicySnapshot, false>;
+      governingSourcePolicySnapshot: $ObjectMetadata.Link<SourcePolicySnapshot, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,15 +203,9 @@ export interface AdvertiserIdentity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DisclosedDomain'
+       *   display name: 'DisclosedLegalName'
        */
-      disclosedDomain: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DisclosedName'
-       */
-      disclosedName: $PropertyDef<'string', 'nullable', 'single'>;
+      disclosedLegalName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,9 +227,9 @@ export interface AdvertiserIdentity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FirstSeenAt'
+       *   display name: 'FirstSeenTimestamp'
        */
-      firstSeenAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      firstSeenTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,15 +239,27 @@ export interface AdvertiserIdentity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastSeenAt'
+       *   display name: 'IsActive'
        */
-      lastSeenAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'RegistrationCountry'
        */
       registrationCountry: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,6 +272,12 @@ export interface AdvertiserIdentity extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerificationStatus'
+       */
+      verificationStatus: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.AdvertiserIdentity';
     status: 'ACTIVE';

@@ -17,6 +17,7 @@ import type {
 
 export namespace LandingEvidence {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'capturedAt'
     | 'contentHash'
     | 'createdAt'
@@ -24,9 +25,12 @@ export namespace LandingEvidence {
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'landingDomain'
     | 'landingUrl'
+    | 'malakFlagged'
+    | 'ontologyVerificationState'
     | 'redirectChainLength'
+    | 'repositoryAnchorId'
+    | 'resolvedDomain'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -35,6 +39,12 @@ export namespace LandingEvidence {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +90,39 @@ export namespace LandingEvidence {
     /**
      *   property status: active
      *
-     *   display name: 'LandingDomain'
-     */
-    readonly landingDomain: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'LandingUrl'
      */
     readonly landingUrl: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
+     *   display name: 'MalakFlagged'
+     */
+    readonly malakFlagged: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'RedirectChainLength'
      */
     readonly redirectChainLength: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ResolvedDomain'
+     */
+    readonly resolvedDomain: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +165,7 @@ export interface LandingEvidence extends $ObjectTypeDefinition {
     strictProps: LandingEvidence.StrictProps;
     requiredProps: 'entityId';
     apiName: 'LandingEvidence';
-    description: 'Landing URL, domain, redirect chain, and content hash evidence captured from ad creatives.';
+    description: "Evidence captured from an ad's landing URL including domain, redirect chain, and content hash.";
     displayName: 'Landing Evidence';
     icon: {
       type: 'blueprint';
@@ -146,10 +174,10 @@ export interface LandingEvidence extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       creativeDisclosure: $ObjectMetadata.Link<CreativeDisclosure, false>;
@@ -158,6 +186,12 @@ export interface LandingEvidence extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +237,39 @@ export interface LandingEvidence extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LandingDomain'
-       */
-      landingDomain: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'LandingUrl'
        */
       landingUrl: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
+       *   display name: 'MalakFlagged'
+       */
+      malakFlagged: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'RedirectChainLength'
        */
       redirectChainLength: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ResolvedDomain'
+       */
+      resolvedDomain: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
